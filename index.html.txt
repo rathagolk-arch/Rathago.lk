@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="RATHA GO - Sri Lanka's automotive marketplace. Buy, sell and discover vehicles.">
+
+    <title>RATHA GO | Everything About Vehicles</title>
+
+    <style>
+
+        :root {
+
+            --orange: #FF6B00;
+
+            --dark: #151515;
+
+            --light: #f5f5f5;
+
+            --white: #ffffff;
+
+        }
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+            font-family: Arial, sans-serif;
+
+        }
+
+        body {
+
+            background: var(--white);
+
+            color: var(--dark);
+
+        }
+
+        header {
+
+            background: var(--dark);
+
+            color: white;
+
+            padding: 18px 6%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+        }
+
+        .logo {
+
+            font-size: 27px;
+
+            font-weight: 900;
+
+            color: var(--orange);
+
+            letter-spacing: 1px;
+
+        }
+
+        nav {
+
+            display: flex;
+
+            gap: 22px;
+
+            flex-wrap: wrap;
+
+        }
+
+        nav a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+        }
+
+        nav a:hover {
+
+            color: var(--orange);
+
+        }
+
+        .hero {
+
+            min-height: 490px;
+
+            background:
+
+                linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.3)),
+
+                url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600")
+
+                center/cover;
+
+            color: white;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            padding: 60px 8%;
+
+        }
+
+        .hero h1 {
+
+            font-size: clamp(35px, 6vw, 65px);
+
+            max-width: 700px;
+
+            margin-bottom: 20px;
+
+        }
+
+        .hero h1 span {
+
+            color: var(--orange);
+
+        }
+
+        .hero p {
+
+            font-size: 18px;
+
+            margin-bottom: 30px;
+
+            line-height: 1.6;
+
+        }
+
+        .btn {
+
+            display: inline-block;
+
+            background: var(--orange);
+
+            color: white;
+
+            padding: 14px 25px;
+
+            border-radius: 5px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            border: none;
+
+            cursor: pointer;
+
+        }
+
+        .btn:hover {
+
+            background: #e65f00;
+
+        }
+
+        .search-section {
+
+            padding: 35px 6%;
+
+            background: var(--light);
+
+        }
+
+        .search-box {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+
+            gap: 12px;
+
+            max-width: 1100px;
+
+            margin: auto;
+
+        }
+
+        input, select {
+
+            padding: 14px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 5px;
+
+            width: 100%;
+
+        }
+
+        section {
+
+            padding: 65px 6%;
+
+        }
+
+        .section-title {
+
+            font-size: 30px;
+
+            margin-bottom: 30px;
+
+        }
+
+        .section-title span {
+
+            color: var(--orange);
+
+        }
+
+        .categories {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+
+            gap: 18px;
+
+        }
+
+        .category {
+
+            background: var(--light);
+
+            padding: 28px 15px;
+
+            text-align: center;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+
+            transition: .2s;
+
+        }
+
+        .category:hover {
+
+            background: var(--orange);
+
+            color: white;
+
+        }
+
+        .vehicles {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+
+            gap: 22px;
+
+        }
+
+        .vehicle-card {
+
+            border: 1px solid #eee;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+
+        }
+
+        .vehicle-card img {
+
+            width: 100%;
+
+            height: 190px;
+
+            object-fit: cover;
+
+        }
+
+        .vehicle-info {
+
+            padding: 18px;
+
+        }
+
+        .vehicle-info h3 {
+
+            margin-bottom: 10px;
+
+        }
+
+        .price {
+
+            color: var(--orange);
+
+            font-weight: bold;
+
+            font-size: 20px;
+
+            margin: 12px 0;
+
+        }
+
+        .feature {
+
+            background: var(--dark);
+
+            color: white;
+
+            text-align: center;
+
+            border-radius: 12px;
+
+            padding: 40px 20px;
+
+        }
+
+        .feature h2 {
+
+            margin-bottom: 15px;
+
+        }
+
+        footer {
+
+            background: var(--dark);
+
+            color: white;
+
+            padding: 40px 6%;
+
+            text-align: center;
+
+        }
+
+        footer p {
+
+            margin-top: 12px;
+
+            color: #bbb;
+
+        }
+
+        @media(max-width: 600px) {
+
+            header {
+
+                justify-content: center;
+
+            }
+
+            nav {
+
+                justify-content: center;
+
+            }
+
+            .hero {
+
+                min-height: 420px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">RATHA GO</div>
+
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#vehicles">Buy Vehicles</a>
+
+        <a href="#sell">Sell</a>
+
+        <a href="#dealers">Dealers</a>
+
+        <a href="#finance">Finance</a>
+
+        <a href="#services">Services</a>
+
+    </nav>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+    <h1>Find Your Next <span>Vehicle</span></h1>
+
+    <p>
+
+        Buy, sell and discover vehicles across Sri Lanka.
+
+        Your trusted destination for everything automotive.
+
+    </p>
+
+    <div>
+
+        <a href="#vehicles" class="btn">Explore Vehicles</a>
+
+        <a href="#sell" class="btn">Sell Your Vehicle</a>
+
+    </div>
+
+</section>
+
+<div class="search-section">
+
+    <div class="search-box">
+
+        <select id="category">
+
+            <option value="">Vehicle Category</option>
+
+            <option>Cars</option>
+
+            <option>SUVs</option>
+
+            <option>Vans</option>
+
+            <option>Motorcycles</option>
+
+            <option>Three Wheelers</option>
+
+        </select>
+
+        <input type="text" id="brand" placeholder="Vehicle Brand">
+
+        <select id="district">
+
+            <option value="">Select District</option>
+
+            <option>Pannala</option>
+
+            <option>Colombo</option>
+
+            <option>Gampaha</option>
+
+            <option>Kurunegala</option>
+
+            <option>Kandy</option>
+
+        </select>
+
+        <button class="btn" onclick="searchVehicles()">
+
+            Search
+
+        </button>
+
+    </div>
+
+</div>
+
+<section>
+
+    <h2 class="section-title">Browse <span>Categories</span></h2>
+
+    <div class="categories">
+
+        <div class="category">🚗 Cars</div>
+
+        <div class="category">🚙 SUVs</div>
+
+        <div class="category">🚐 Vans</div>
+
+        <div class="category">🏍️ Motorcycles</div>
+
+        <div class="category">🛺 Three Wheelers</div>
+
+        <div class="category">🚚 Commercial</div>
+
+    </div>
+
+</section>
+
+<section id="vehicles">
+
+    <h2 class="section-title">Featured <span>Vehicles</span></h2>
+
+    <div class="vehicles">
+
+        <div class="vehicle-card">
+
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600" alt="Example vehicle">
+
+            <div class="vehicle-info">
+
+                <h3>Vehicle Advertisement</h3>
+
+                <p>Vehicle details will appear here.</p>
+
+                <div class="price">Contact Seller</div>
+
+                <a href="#contact" class="btn">View Details</a>
+
+            </div>
+
+        </div>
+
+        <div class="vehicle-card">
+
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600" alt="Example vehicle">
+
+            <div class="vehicle-info">
+
+                <h3>Vehicle Advertisement</h3>
+
+                <p>Vehicle details will appear here.</p>
+
+                <div class="price">Contact Seller</div>
+
+                <a href="#contact" class="btn">View Details</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="dealers">
+
+    <div class="feature">
+
+        <h2>Are You a Vehicle Dealer?</h2>
+
+        <p>Join RATHA GO and showcase your available vehicles to customers across Sri Lanka.</p>
+
+        <br>
+
+        <a href="#register" class="btn">Register Your Business</a>
+
+    </div>
+
+</section>
+
+<section id="finance">
+
+    <div class="feature">
+
+        <h2>Vehicle Finance Assistance</h2>
+
+        <p>Connect with vehicle finance representatives and explore your financing options.</p>
+
+        <br>
+
+        <a href="#contact" class="btn">Get Finance Assistance</a>
+
+    </div>
+
+</section>
+
+<section id="services">
+
+    <h2 class="section-title">Automotive <span>Services</span></h2>
+
+    <div class="categories">
+
+        <div class="category">🔧 Mechanics</div>
+
+        <div class="category">🚗 Vehicle Inspection</div>
+
+        <div class="category">🛞 Tyre Services</div>
+
+        <div class="category">🚨 Towing Services</div>
+
+    </div>
+
+</section>
+
+<section id="sell">
+
+    <div class="feature">
+
+        <h2>Sell Your Vehicle with RATHA GO</h2>
+
+        <p>Connect with potential buyers across Sri Lanka.</p>
+
+        <br>
+
+        <a href="#register" class="btn">Get Started</a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer id="contact">
+
+    <div class="logo">RATHA GO</div>
+
+    <p>Everything About Vehicles, In One Place.</p>
+
+    <p>© 2026 RATHA GO. All Rights Reserved.</p>
+
+    <p>Sri Lanka</p>
+
+</footer>
+
+<script>
+
+    function searchVehicles() {
+
+        const category = document.getElementById("category").value;
+
+        const brand = document.getElementById("brand").value;
+
+        const district = document.getElementById("district").value;
+
+        alert(
+
+            "Search criteria:\n" +
+
+            "Category: " + category + "\n" +
+
+            "Brand: " + brand + "\n" +
+
+            "District: " + district +
+
+            "\n\nDatabase search will be connected in the next development phase."
+
+        );
+
+    }
+
+</script>
+
+</body>
+
+</html>
